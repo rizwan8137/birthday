@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff5f4">
+<meta name="description" content="Join us to celebrate Nisreen Aleesha Noufal's first birthday on 6 January 2027 at 4:00 PM.">
+<title>Nisreen Aleesha Noufal • First Birthday</title>
+<style>
+:root{--pink:#d92e68;--rose:#f7a7bb;--gold:#c99a32;--ink:#5b2430}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 10%,#ffe1e9 0,transparent 27%),radial-gradient(circle at 90% 20%,#ffebc9 0,transparent 24%),linear-gradient(135deg,#fff8f2,#ffeef1);font-family:Georgia,'Times New Roman',serif;color:var(--ink);display:grid;place-items:center;padding:22px 13px}
+.card{width:min(100%,560px);background:rgba(255,251,246,.96);border:1.5px solid #ef9ab3;border-radius:28px;padding:22px 18px 28px;text-align:center;box-shadow:0 24px 70px #8f38501c;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #e7bd72;border-radius:20px;pointer-events:none}
+.sparkle{position:absolute;color:#d5a53b;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.s1{top:24px;left:25px}.s2{top:76px;right:30px;animation-delay:.7s}.s3{bottom:130px;left:24px;animation-delay:1.2s}
+@keyframes twinkle{50%{transform:scale(1.3) rotate(18deg);opacity:.55}}
+h1{font-size:clamp(34px,8vw,48px);font-style:italic;font-weight:400;color:var(--pink);margin:10px 0 3px}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#87522c}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#e94d83,#f38eaa);color:white;padding:8px 24px;margin:8px auto 14px;letter-spacing:.16em;font:700 12px Arial,sans-serif}
+.poster{display:block;width:min(100%,390px);height:auto;margin:12px auto 18px;border-radius:15px;box-shadow:0 12px 30px #8f385020}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 auto 16px;max-width:420px}
+.detail{background:#ffedf0;border:1px solid #f5c3ce;border-radius:16px;padding:13px 8px}
+.label{font:700 10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c43b6a;margin-bottom:6px}
+.value{font-size:17px;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:17px 0}
+a.btn,button.btn{border:0;text-decoration:none;cursor:pointer;border-radius:999px;padding:13px 17px;font:700 12px Arial,sans-serif;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #a63c5b24}
+.primary{background:linear-gradient(120deg,#d92e68,#ef7d9f);color:white}
+.secondary{background:#fff;border:1px solid #e5c27b!important;color:#80542b}
+.footer{font-style:italic;color:#cb3d70;font-size:23px;margin:14px 0 4px}
+.note{font:11px Arial,sans-serif;color:#9a6d68;margin-top:10px}
+@media(max-width:380px){.card{padding:19px 12px 24px}.details{gap:7px}.value{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="card">
+<span class="sparkle s1">✦</span><span class="sparkle s2">♥</span><span class="sparkle s3">✧</span>
+<div style="font-size:36px;margin-top:4px">👑</div>
+<div class="kicker">Please join us for a</div>
+<h1>Birthday Celebration</h1>
+<div class="ribbon">OUR LITTLE PRINCESS IS TURNING ONE</div>
+<img class="poster" src="poster.png" alt="Nisreen Aleesha Noufal's first birthday invitation">
+<div class="details">
+  <div class="detail"><div class="label">Date</div><div class="value">6 January 2027</div></div>
+  <div class="detail"><div class="label">Time</div><div class="value">4:00 PM</div></div>
+</div>
+<div class="actions">
+  <a class="btn primary" href="https://maps.app.goo.gl/weusKuCjhAfo9Phy7" target="_blank" rel="noopener">📍 View Location</a>
+  <button class="btn secondary" id="calendar">＋ Add to Calendar</button>
+  <button class="btn secondary" id="rsvp">♡ RSVP / Share</button>
+</div>
+<div class="footer">Come celebrate with us.</div>
+<div class="note">A little day filled with love, joy &amp; sweet memories</div>
+</main>
+<script>
+const title = "Nisreen Aleesha Noufal's 1st Birthday";
+const map = "https://maps.app.goo.gl/weusKuCjhAfo9Phy7";
+document.getElementById('calendar').addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Birthday Invitation//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:nisreen-first-birthday-20270106@invitation',
+    'DTSTAMP:20261214T000000Z','DTSTART:20270106T103000Z','DTEND:20270106T120000Z',
+    'SUMMARY:' + title,'DESCRIPTION:Join us to celebrate Nisreen Aleesha Noufal. Location: ' + map,
+    'URL:' + map,'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='Nisreen-Birthday-6-Jan-2027.ics'; a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById('rsvp').addEventListener('click', async () => {
+  const data = {title, text:'We would love to celebrate with you! Please let us know if you can join us on 6 January 2027 at 4:00 PM.', url:location.href};
+  if (navigator.share) { try { await navigator.share(data); } catch(e) {} }
+  else if (navigator.clipboard) { await navigator.clipboard.writeText(data.text + ' ' + location.href); alert('Invitation message copied.'); }
+  else { alert(data.text); }
+});
+</script>
+</body>
+</html>
